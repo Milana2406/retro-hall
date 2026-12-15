@@ -1,0 +1,65 @@
+ПОРЯДОК ВЫПОЛНЕНИЯ РАБОТЫ (что вводить в терминале/командной строке)
+
+1. Установка и настройка Git
+   Скачиваем Git с сайта git-scm.com и ставим. Потом в терминале:
+
+   git --version
+   git config --global user.name "Ваше Имя"
+   git config --global user.email "почта@пример.ру"
+   git config --global core.autocrlf true   (для Windows)
+
+   Проверяем, что настройка применилась:
+   git config --global user.name
+   git config --global user.email
+
+2. Создание структуры проекта
+   Создаём папку, например retro-hall, и кладём в неё файлы:
+   index.html, games.html, contacts.html, style.css
+
+3. Инициализация репозитория
+   cd путь/к/папке/retro-hall
+   git init
+
+   Проверка: в папке появилась скрытая папка .git
+   git status
+
+4. Первый коммит
+   git add .
+   git commit -m "Созданы первые страницы сайта и общий стиль"
+
+5. Создание ветки КТ
+   git branch KT
+   git checkout KT
+   (проверить: git branch — активная ветка должна быть KT)
+
+6. Добавление файлов в ветку КТ
+   (в ветке KT правим файлы: дополняем текст, добавляем список игр)
+   git add .
+   git commit -m "Дополнены страницы в ветке КТ"
+
+7. Слияние веток
+   git checkout main        (если основная ветка называется master — указать master)
+   git merge KT
+   Если конфликтов нет — Git сам сольёт изменения. Проверяем файлы, всё на месте.
+
+8. Публикация на GitHub
+   - Создаём репозиторий retro-hall на сайте GitHub (без README при создании).
+   - Дальше:
+
+   git remote add origin https://github.com/ИМЯ_ПОЛЬЗОВАТЕЛЯ/retro-hall.git
+   git push -u origin main
+   git push origin KT
+   (push -u origin master — если ветка master)
+
+9. Настройка GitHub Pages
+   На странице репозитория: Settings -> Pages -> Source: Deploy from a branch,
+   ветка main, папка / (root) -> Save.
+   Через пару минут сайт будет доступен по ссылке:
+   https://ИМЯ_ПОЛЬЗОВАТЕЛЯ.github.io/retro-hall/
+
+10. README
+    Файл README.md уже в папке — заменить ссылку на свой адрес и закоммитить:
+
+    git add README.md
+    git commit -m "Добавлен README с описанием проекта и ссылкой на сайт"
+    git push
